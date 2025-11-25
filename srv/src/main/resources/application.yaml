@@ -1,10 +1,19 @@
 
 ---
 spring:
-  config.activate.on-profile: default
-  sql.init.platform: h2
+  config:
+    activate:
+      on-profile: default
+  sql:
+    init:
+      platform: h2
 cds:
-  data-source.auto-config.enabled: false
+  multi-tenancy:
+    sidecar:
+      url: http://localhost:4005/
+  data-source:
+    auto-config:
+      enabled: false
 ---
 management:
   endpoint:

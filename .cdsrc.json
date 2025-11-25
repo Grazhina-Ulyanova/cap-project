@@ -4,8 +4,13 @@
   },
   "requires": {
     "[production]": {
-      "auth": "xsuaa"
+      "auth": "xsuaa",
+      "multitenancy": true
     },
     "application-logging": true
-  }
+  },
+  "profiles": [
+    "with-mtx-sidecar",
+    "java"
+  ]
 }

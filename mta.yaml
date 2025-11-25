@@ -27,6 +27,32 @@ modules:
     requires:
       - name: services-auth
       - name: services-logging
+      - name: mtx-api
+        properties:
+          CDS_MULTITENANCY_SIDECAR_URL: ~{mtx-url}
+      - name: services-registry
+
+  - name: services-mtx
+    type: nodejs
+    path: mtx/sidecar
+    build-parameters:
+      builder: custom
+      build-result: gen
+      commands:
+        - npm run build
+      requires:
+        - name: services-srv
+    parameters:
+      instances: 1
+      memory: 256M
+      disk-quota: 512M
+    provides:
+      - name: mtx-api
+        properties:
+          mtx-url: ${default-url}
+    requires:
+      - name: services-auth
+      - name: services-logging
 
 resources:
   - name: services-auth
@@ -37,9 +63,29 @@ resources:
       path: ./xs-security.json
       config:
         xsappname: services-${org}-${space}
-        tenant-mode: dedicated
+        tenant-mode: shared
   - name: services-logging
     type: org.cloudfoundry.managed-service
     parameters:
       service: application-logs
       service-plan: lite
+  - name: services-registry
+    type: org.cloudfoundry.managed-service
+    requires:
+      - name: srv-api
+    parameters:
+      service: saas-registry
+      service-plan: application
+      config:
+        xsappname: services-${org}-${space}
+        appName: services-${org}-${space}
+        displayName: services
+        description: A simple CAP project.
+        category: 'Category'
+        appUrls:
+          getDependencies: ~{srv-api/srv-url}/mt/v1.0/subscriptions/dependencies
+          onSubscription: ~{srv-api/srv-url}/mt/v1.0/subscriptions/tenants/{tenantId}
+          onSubscriptionAsync: true
+          onUnSubscriptionAsync: true
+          onUpdateDependenciesAsync: true
+          callbackTimeoutMillis: 300000 # Increase if your deployments are taking longer than that
