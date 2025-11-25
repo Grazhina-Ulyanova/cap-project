@@ -1,14 +1,14 @@
 {
   "scopes": [
     {
-      "name":"$XSAPPNAME.admin",
+      "name": "$XSAPPNAME.admin",
       "description": "admin"
     }
   ],
   "attributes": [],
   "role-templates": [
     {
-      "name":"admin",
+      "name": "admin",
       "description": "generated",
       "scope-references": [
         "$XSAPPNAME.admin"

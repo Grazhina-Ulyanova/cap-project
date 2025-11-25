@@ -26,6 +26,7 @@ modules:
           srv-url: ${default-url}
     requires:
       - name: services-auth
+      - name: services-logging
 
 resources:
   - name: services-auth
@@ -37,3 +38,8 @@ resources:
       config:
         xsappname: services-${org}-${space}
         tenant-mode: dedicated
+  - name: services-logging
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: application-logs
+      service-plan: lite
