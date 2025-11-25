@@ -25,7 +25,15 @@ modules:
         properties:
           srv-url: ${default-url}
     requires:
-      []
+      - name: services-auth
 
 resources:
-  []
+  - name: services-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        xsappname: services-${org}-${space}
+        tenant-mode: dedicated

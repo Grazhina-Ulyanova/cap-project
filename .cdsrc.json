@@ -1,5 +1,10 @@
 {
   "cdsc": {
     "draftMessages": true
+  },
+  "requires": {
+    "[production]": {
+      "auth": "xsuaa"
+    }
   }
 }
