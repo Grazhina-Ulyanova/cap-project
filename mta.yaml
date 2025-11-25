@@ -31,6 +31,7 @@ modules:
         properties:
           CDS_MULTITENANCY_SIDECAR_URL: ~{mtx-url}
       - name: services-registry
+      - name: services-db
 
   - name: services-mtx
     type: nodejs
@@ -53,6 +54,7 @@ modules:
     requires:
       - name: services-auth
       - name: services-logging
+      - name: services-db
 
 resources:
   - name: services-auth
@@ -89,3 +91,8 @@ resources:
           onUnSubscriptionAsync: true
           onUpdateDependenciesAsync: true
           callbackTimeoutMillis: 300000 # Increase if your deployments are taking longer than that
+  - name: services-db
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: service-manager
+      service-plan: container
